@@ -1,13 +1,13 @@
 /** Polices proposées : les mêmes clés que ThemeSetting::FONTS (Laravel). google = nom dans l'URL de Google Fonts. */
 export const FONTS = {
-  lora: { label: 'Lora (actuelle)', family: 'Lora, Georgia, Times New Roman, serif', google: 'Lora:wght@400;500;600;700' },
+  lora: { label: 'Lora', family: 'Lora, Georgia, Times New Roman, serif', google: 'Lora:wght@400;500;600;700' },
   'playfair-display': { label: 'Playfair Display', family: 'Playfair Display, Georgia, serif', google: 'Playfair+Display:wght@400;500;600;700' },
   'cormorant-garamond': { label: 'Cormorant Garamond', family: 'Cormorant Garamond, Georgia, serif', google: 'Cormorant+Garamond:wght@400;500;600;700' },
   poppins: { label: 'Poppins', family: 'Poppins, Arial, sans-serif', google: 'Poppins:wght@400;500;600;700' },
   montserrat: { label: 'Montserrat', family: 'Montserrat, Arial, sans-serif', google: 'Montserrat:wght@400;500;600;700' },
   inter: { label: 'Inter', family: 'Inter, Arial, sans-serif', google: 'Inter:wght@400;500;600;700' },
   raleway: { label: 'Raleway', family: 'Raleway, Arial, sans-serif', google: 'Raleway:wght@400;500;600;700' },
-  'dm-sans': { label: 'DM Sans', family: 'DM Sans, Arial, sans-serif', google: 'DM+Sans:wght@400;500;600;700' },
+  'dm-sans': { label: 'DM Sans (actuelle)', family: 'DM Sans, Arial, sans-serif', google: 'DM+Sans:wght@400;500;600;700' },
 };
 
 export const SHADOWS = {

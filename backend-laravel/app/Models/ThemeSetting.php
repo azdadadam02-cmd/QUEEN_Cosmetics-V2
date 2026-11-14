@@ -28,7 +28,7 @@ class ThemeSetting extends Model
         'page_bg'        => '#f9f3f2',
         'accent'         => '#735a65',
         'font_heading'   => 'lora',
-        'font_body'      => 'lora',
+        'font_body'      => 'dm-sans',
         'card_bg'        => '#ffffff',
         'card_radius'    => 6,
         'card_shadow'    => 'none',

@@ -1,0 +1,66 @@
+# QUEEN Cosmetics : MariaDB + API Laravel + site Next.js
+# Lancer : docker compose up -d --build   →  site http://localhost:3000 , API http://localhost:8000
+# Port 3000 déjà pris ? FRONT_PORT=3001 docker compose up -d --build
+# Mots de passe de la base : valeurs locales de développement, à changer avant toute mise en ligne.
+services:
+  db:
+    image: mariadb:10.11
+    restart: unless-stopped
+    environment:
+      MARIADB_ROOT_PASSWORD: queen_root
+      MARIADB_DATABASE: queen_db
+      MARIADB_USER: queen
+      MARIADB_PASSWORD: queen_pass
+    volumes:
+      - db_data:/var/lib/mysql
+      # Importé une seule fois, au premier démarrage (volume vide)
+      - ./queen_db.sql:/docker-entrypoint-initdb.d/queen_db.sql:ro
+    ports:
+      - "3307:3306"
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  backend:
+    build: ./backend-laravel
+    restart: unless-stopped
+    env_file: ./backend-laravel/.env
+    environment:
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_DATABASE: queen_db
+      DB_USERNAME: queen
+      DB_PASSWORD: queen_pass
+      APP_URL: http://localhost:8000
+      FRONTEND_URL: http://localhost:${FRONT_PORT:-3000}
+    volumes:
+      # Photos des produits et des comptes : gardées quand l'image est reconstruite
+      - images:/var/www/public/images
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "php", "-r", "exit(@file_get_contents('http://localhost:8000/api/theme') ? 0 : 1);"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  frontend:
+    build: ./frontend-nextjs
+    restart: unless-stopped
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:8000   # adresse vue par le navigateur
+      API_INTERNAL_URL: http://backend:8000        # adresse vue par le serveur Next
+    ports:
+      - "${FRONT_PORT:-3000}:3000"
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  db_data:
+  images:

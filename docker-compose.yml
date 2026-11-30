@@ -64,7 +64,7 @@ services:
 
   # ── Supervision : cAdvisor mesure CPU/RAM/réseau de chaque conteneur, Prometheus les garde (15 jours) ──
   cadvisor:
-    image: gcr.io/cadvisor/cadvisor:v0.49.1
+    image: ghcr.io/google/cadvisor:v0.61.1
     restart: unless-stopped
     privileged: true
     # cgroups v2 : sans l'espace cgroup de l'hôte, cAdvisor ne voit que lui-même

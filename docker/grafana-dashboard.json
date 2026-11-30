@@ -1,0 +1,550 @@
+{
+ "uid": "queen-cosmetics",
+ "title": "QUEEN Cosmetics",
+ "tags": [
+  "queen"
+ ],
+ "timezone": "Africa/Casablanca",
+ "time": {
+  "from": "now-30d",
+  "to": "now"
+ },
+ "refresh": "1m",
+ "schemaVersion": 39,
+ "panels": [
+  {
+   "id": 1,
+   "type": "stat",
+   "title": "Chiffre d'affaires (hors refusées)",
+   "datasource": {
+    "type": "mysql",
+    "uid": "ag5uk71hbck5cc"
+   },
+   "gridPos": {
+    "h": 4,
+    "w": 4,
+    "x": 0,
+    "y": 0
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "mysql",
+      "uid": "ag5uk71hbck5cc"
+     },
+     "rawSql": "SELECT COALESCE(SUM(c.total),0) AS ca FROM commandes c WHERE c.statut <> 'Refusee' AND $__timeFilter(c.date_commande)",
+     "format": "table",
+     "editorMode": "code",
+     "rawQuery": true
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "suffix: DH",
+     "decimals": 0,
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#735a65"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ]
+    },
+    "colorMode": "background",
+    "graphMode": "none",
+    "textMode": "value"
+   }
+  },
+  {
+   "id": 2,
+   "type": "stat",
+   "title": "Commandes",
+   "datasource": {
+    "type": "mysql",
+    "uid": "ag5uk71hbck5cc"
+   },
+   "gridPos": {
+    "h": 4,
+    "w": 4,
+    "x": 4,
+    "y": 0
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "mysql",
+      "uid": "ag5uk71hbck5cc"
+     },
+     "rawSql": "SELECT COUNT(*) FROM commandes c WHERE $__timeFilter(c.date_commande)",
+     "format": "table",
+     "editorMode": "code",
+     "rawQuery": true
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "decimals": 0,
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#735a65"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ]
+    },
+    "colorMode": "background",
+    "graphMode": "none",
+    "textMode": "value"
+   }
+  },
+  {
+   "id": 3,
+   "type": "stat",
+   "title": "Panier moyen",
+   "datasource": {
+    "type": "mysql",
+    "uid": "ag5uk71hbck5cc"
+   },
+   "gridPos": {
+    "h": 4,
+    "w": 4,
+    "x": 8,
+    "y": 0
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "mysql",
+      "uid": "ag5uk71hbck5cc"
+     },
+     "rawSql": "SELECT COALESCE(AVG(c.total),0) FROM commandes c WHERE c.statut <> 'Refusee' AND $__timeFilter(c.date_commande)",
+     "format": "table",
+     "editorMode": "code",
+     "rawQuery": true
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "suffix: DH",
+     "decimals": 0,
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#735a65"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ]
+    },
+    "colorMode": "background",
+    "graphMode": "none",
+    "textMode": "value"
+   }
+  },
+  {
+   "id": 4,
+   "type": "stat",
+   "title": "Clients",
+   "datasource": {
+    "type": "mysql",
+    "uid": "ag5uk71hbck5cc"
+   },
+   "gridPos": {
+    "h": 4,
+    "w": 4,
+    "x": 12,
+    "y": 0
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "mysql",
+      "uid": "ag5uk71hbck5cc"
+     },
+     "rawSql": "SELECT COUNT(*) FROM utilisateurs WHERE role='client'",
+     "format": "table",
+     "editorMode": "code",
+     "rawQuery": true
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "decimals": 0,
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#735a65"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ]
+    },
+    "colorMode": "background",
+    "graphMode": "none",
+    "textMode": "value"
+   }
+  },
+  {
+   "id": 5,
+   "type": "stat",
+   "title": "Produits en rupture",
+   "datasource": {
+    "type": "mysql",
+    "uid": "ag5uk71hbck5cc"
+   },
+   "gridPos": {
+    "h": 4,
+    "w": 4,
+    "x": 16,
+    "y": 0
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "mysql",
+      "uid": "ag5uk71hbck5cc"
+     },
+     "rawSql": "SELECT COUNT(*) FROM produits WHERE supprime_le IS NULL AND quantite_stock <= 0",
+     "format": "table",
+     "editorMode": "code",
+     "rawQuery": true
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "decimals": 0,
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#c0392b"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ]
+    },
+    "colorMode": "background",
+    "graphMode": "none",
+    "textMode": "value"
+   }
+  },
+  {
+   "id": 6,
+   "type": "stat",
+   "title": "Reports clients",
+   "datasource": {
+    "type": "mysql",
+    "uid": "ag5uk71hbck5cc"
+   },
+   "gridPos": {
+    "h": 4,
+    "w": 4,
+    "x": 20,
+    "y": 0
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "mysql",
+      "uid": "ag5uk71hbck5cc"
+     },
+     "rawSql": "SELECT COUNT(*) FROM reclamations",
+     "format": "table",
+     "editorMode": "code",
+     "rawQuery": true
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "decimals": 0,
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#735a65"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ]
+    },
+    "colorMode": "background",
+    "graphMode": "none",
+    "textMode": "value"
+   }
+  },
+  {
+   "id": 7,
+   "type": "timeseries",
+   "title": "Chiffre d'affaires par jour",
+   "datasource": {
+    "type": "mysql",
+    "uid": "ag5uk71hbck5cc"
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 16,
+    "x": 0,
+    "y": 4
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "mysql",
+      "uid": "ag5uk71hbck5cc"
+     },
+     "rawSql": "SELECT $__timeGroupAlias(c.date_commande, 1d), SUM(c.total) AS \"CA\" FROM commandes c WHERE c.statut <> 'Refusee' AND $__timeFilter(c.date_commande) GROUP BY 1 ORDER BY 1",
+     "format": "time_series",
+     "editorMode": "code",
+     "rawQuery": true
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "suffix: DH",
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#735a65"
+     },
+     "custom": {
+      "drawStyle": "bars",
+      "fillOpacity": 80
+     }
+    },
+    "overrides": []
+   }
+  },
+  {
+   "id": 8,
+   "type": "piechart",
+   "title": "Commandes par statut",
+   "datasource": {
+    "type": "mysql",
+    "uid": "ag5uk71hbck5cc"
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 8,
+    "x": 16,
+    "y": 4
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "mysql",
+      "uid": "ag5uk71hbck5cc"
+     },
+     "rawSql": "SELECT c.statut AS statut, COUNT(*) AS n FROM commandes c WHERE $__timeFilter(c.date_commande) GROUP BY c.statut",
+     "format": "table",
+     "editorMode": "code",
+     "rawQuery": true
+    }
+   ],
+   "options": {
+    "reduceOptions": {
+     "values": true,
+     "calcs": []
+    },
+    "pieType": "donut",
+    "legend": {
+     "displayMode": "table",
+     "placement": "right",
+     "values": [
+      "value"
+     ]
+    }
+   }
+  },
+  {
+   "id": 9,
+   "type": "barchart",
+   "title": "Top 10 produits vendus (quantité)",
+   "datasource": {
+    "type": "mysql",
+    "uid": "ag5uk71hbck5cc"
+   },
+   "gridPos": {
+    "h": 10,
+    "w": 12,
+    "x": 0,
+    "y": 13
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "mysql",
+      "uid": "ag5uk71hbck5cc"
+     },
+     "rawSql": "SELECT p.nom AS produit, SUM(d.quantite) AS vendus FROM details_commandes d JOIN commandes c ON c.id=d.commande_id JOIN produits p ON p.id=d.produit_id WHERE c.statut <> 'Refusee' AND $__timeFilter(c.date_commande) GROUP BY p.id, p.nom ORDER BY vendus DESC LIMIT 10",
+     "format": "table",
+     "editorMode": "code",
+     "rawQuery": true
+    }
+   ],
+   "options": {
+    "orientation": "horizontal",
+    "showValue": "always"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#735a65"
+     }
+    },
+    "overrides": []
+   }
+  },
+  {
+   "id": 10,
+   "type": "barchart",
+   "title": "Chiffre d'affaires par catégorie",
+   "datasource": {
+    "type": "mysql",
+    "uid": "ag5uk71hbck5cc"
+   },
+   "gridPos": {
+    "h": 10,
+    "w": 12,
+    "x": 12,
+    "y": 13
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "mysql",
+      "uid": "ag5uk71hbck5cc"
+     },
+     "rawSql": "SELECT p.categorie AS categorie, SUM(d.quantite*d.prix_unitaire) AS ca FROM details_commandes d JOIN commandes c ON c.id=d.commande_id JOIN produits p ON p.id=d.produit_id WHERE c.statut <> 'Refusee' AND $__timeFilter(c.date_commande) GROUP BY p.categorie ORDER BY ca DESC",
+     "format": "table",
+     "editorMode": "code",
+     "rawQuery": true
+    }
+   ],
+   "options": {
+    "orientation": "horizontal",
+    "showValue": "always"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "suffix: DH",
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#d8a7b5"
+     }
+    },
+    "overrides": []
+   }
+  },
+  {
+   "id": 11,
+   "type": "table",
+   "title": "Stock faible (5 ou moins)",
+   "datasource": {
+    "type": "mysql",
+    "uid": "ag5uk71hbck5cc"
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 10,
+    "x": 0,
+    "y": 23
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "mysql",
+      "uid": "ag5uk71hbck5cc"
+     },
+     "rawSql": "SELECT nom AS produit, categorie, quantite_stock AS stock FROM produits WHERE supprime_le IS NULL AND quantite_stock <= 5 ORDER BY quantite_stock, nom",
+     "format": "table",
+     "editorMode": "code",
+     "rawQuery": true
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "type": "table",
+   "title": "Dernières commandes",
+   "datasource": {
+    "type": "mysql",
+    "uid": "ag5uk71hbck5cc"
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 14,
+    "x": 10,
+    "y": 23
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "mysql",
+      "uid": "ag5uk71hbck5cc"
+     },
+     "rawSql": "SELECT c.id AS commande, c.date_commande AS date, c.ville, c.total, c.statut FROM commandes c WHERE $__timeFilter(c.date_commande) ORDER BY c.date_commande DESC LIMIT 20",
+     "format": "table",
+     "editorMode": "code",
+     "rawQuery": true
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {},
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "total"
+      },
+      "properties": [
+       {
+        "id": "unit",
+        "value": "suffix: DH"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

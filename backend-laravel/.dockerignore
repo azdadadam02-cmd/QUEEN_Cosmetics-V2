@@ -9,3 +9,5 @@ storage/framework/views/*
 bootstrap/cache/*.php
 .desloppify
 .phpunit.result.cache
+# Photos de profil des clients : jamais dans une image publique
+public/images/avatar*

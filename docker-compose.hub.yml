@@ -1,0 +1,77 @@
+# QUEEN Cosmetics depuis Docker Hub : aucun code source nécessaire, seulement ce fichier.
+#   docker compose -f docker-compose.hub.yml up -d
+#   Site : http://localhost:3000   API : http://localhost:8000
+# Premier démarrage : ~2 min (le site se construit). Comptes de test : admin@queen.ma, produits@queen.ma,
+# commandes@queen.ma, client@queen.ma, avec le mot de passe SEED_PASSWORD ci-dessous (à changer).
+# Port 3000 déjà pris ? FRONT_PORT=3001 docker compose -f docker-compose.hub.yml up -d
+services:
+  db:
+    image: adeex777/queen-db:1.0
+    restart: unless-stopped
+    environment:
+      MARIADB_ROOT_PASSWORD: queen_root
+      MARIADB_DATABASE: queen_db
+      MARIADB_USER: queen
+      MARIADB_PASSWORD: queen_pass
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  backend:
+    image: adeex777/queen-backend:1.0
+    restart: unless-stopped
+    environment:
+      APP_NAME: QUEEN Cosmetics
+      APP_ENV: production
+      APP_DEBUG: "false"
+      APP_URL: http://localhost:8000
+      APP_TIMEZONE: Africa/Casablanca
+      APP_LOCALE: fr
+      FRONTEND_URL: http://localhost:${FRONT_PORT:-3000}
+      LOG_CHANNEL: stderr
+      DB_CONNECTION: mysql
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_DATABASE: queen_db
+      DB_USERNAME: queen
+      DB_PASSWORD: queen_pass
+      SESSION_DRIVER: file
+      CACHE_STORE: file
+      QUEUE_CONNECTION: sync
+      SANCTUM_EXPIRATION: 480
+      SEED_DEMO: "1"
+      SEED_PASSWORD: ChangezMoi-2026
+    volumes:
+      - images:/var/www/public/images
+      - storage:/var/www/storage/app
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "php", "-r", "exit(@file_get_contents('http://localhost:8000/api/theme') ? 0 : 1);"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+
+  frontend:
+    image: adeex777/queen-frontend:1.0
+    restart: unless-stopped
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:8000
+      API_INTERNAL_URL: http://backend:8000
+    ports:
+      - "${FRONT_PORT:-3000}:3000"
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  db_data:
+  images:
+  storage:

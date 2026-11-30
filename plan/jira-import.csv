@@ -1,0 +1,86 @@
+﻿"Issue Id","Parent","Issue Type","Summary","Description","Status","Priority","Assignee","Labels","Labels"
+"1000","","Epic","Catalogue & produit","Epic Catalogue & produit du projet QUEEN Cosmetics.","To Do","Medium","","queen",""
+"1001","","Epic","Panier & commandes","Epic Panier & commandes du projet QUEEN Cosmetics.","To Do","Medium","","queen",""
+"1002","","Epic","Profil client","Epic Profil client du projet QUEEN Cosmetics.","To Do","Medium","","queen",""
+"1003","","Epic","Packs","Epic Packs du projet QUEEN Cosmetics.","To Do","Medium","","queen",""
+"1004","","Epic","Administration","Epic Administration du projet QUEEN Cosmetics.","To Do","Medium","","queen",""
+"1005","","Epic","Sécurité & données","Epic Sécurité & données du projet QUEEN Cosmetics.","To Do","Medium","","queen",""
+"1006","","Epic","DevOps & supervision","Epic DevOps & supervision du projet QUEEN Cosmetics.","To Do","Medium","","queen",""
+"1","1000","Story","Variantes produits (couleurs, tailles) avec stock par variante","QC-1 · Catalogue & produit
+Responsable : Yassine Azdad (Backend Laravel & base de données)","Done","High","Yassine Azdad","queen",""
+"2","1000","Story","Galerie d’images produit (images_produits)","QC-2 · Catalogue & produit
+Responsable : Yassine Azdad (Backend Laravel & base de données)","Done","Medium","Yassine Azdad","queen",""
+"3","1000","Story","Avis produits : modération par l’admin avant publication","QC-3 · Catalogue & produit
+Responsable : Yassine Azdad (Backend Laravel & base de données)","Done","High","Yassine Azdad","queen",""
+"4","1003","Story","API packs : prix réparti sur les produits à la commande","QC-4 · Packs
+Responsable : Yassine Azdad (Backend Laravel & base de données)","Done","High","Yassine Azdad","queen",""
+"5","1002","Story","Table reclamations + API reports (client écrit, admin lit)","QC-5 · Profil client
+Responsable : Yassine Azdad (Backend Laravel & base de données)","Done","Medium","Yassine Azdad","queen",""
+"6","1002","Story","Favoris : API ajouter / retirer / lister","QC-6 · Profil client
+Responsable : Yassine Azdad (Backend Laravel & base de données)","Done","Medium","Yassine Azdad","queen",""
+"7","1004","Story","Liens de service (WhatsApp, Instagram…) saisis par l’admin","QC-7 · Administration
+Responsable : Yassine Azdad (Backend Laravel & base de données)","Done","Low","Yassine Azdad","queen",""
+"8","1000","Bug","Bug : quantité enregistrée à 0 après ajout de variantes","QC-8 · Catalogue & produit
+Responsable : Yassine Azdad (Backend Laravel & base de données)","Done","High","Yassine Azdad","queen",""
+"9","1005","Bug","Retirer queen_db.sql du dépôt GitHub et passer le dépôt en privé","QC-9 · Sécurité & données
+Responsable : Yassine Azdad (Backend Laravel & base de données)","Done","High","Yassine Azdad","queen",""
+"10","1005","Task","Réécrire l’historique Git pour effacer l’ancien dump SQL","QC-10 · Sécurité & données
+Responsable : Yassine Azdad (Backend Laravel & base de données)","To Do","Medium","Yassine Azdad","queen",""
+"11","1000","Task","Calculer la répartition des notes côté serveur (au-delà de 50 avis)","QC-11 · Catalogue & produit
+Responsable : Yassine Azdad (Backend Laravel & base de données)","To Do","Low","Yassine Azdad","queen",""
+"12","1005","Task","Limite d’API : distinguer les appels du serveur Next de ceux des clients","QC-12 · Sécurité & données
+Responsable : Yassine Azdad (Backend Laravel & base de données)","To Do","Medium","Yassine Azdad","queen",""
+"13","1005","Task","Tests backend : 85 tests verts (PHPUnit)","QC-13 · Sécurité & données
+Responsable : Yassine Azdad (Backend Laravel & base de données)","Done","Medium","Yassine Azdad","queen",""
+"14","1000","Story","Catalogue : barre catégories sticky, 6 produits par ligne, VOIR PLUS","QC-14 · Catalogue & produit
+Responsable : Mohamed Adda (Frontend espace client (Next.js))","Done","High","Mohamed Adda","queen",""
+"15","1000","Story","Pagination 12 produits par page + sous-catégories","QC-15 · Catalogue & produit
+Responsable : Mohamed Adda (Frontend espace client (Next.js))","Done","Medium","Mohamed Adda","queen",""
+"16","1000","Story","Fiche produit : galerie, variantes, achats, favoris, description","QC-16 · Catalogue & produit
+Responsable : Mohamed Adda (Frontend espace client (Next.js))","Done","High","Mohamed Adda","queen",""
+"17","1000","Story","Bloc des notes (moyenne /5 + barres par étoile)","QC-17 · Catalogue & produit
+Responsable : Mohamed Adda (Frontend espace client (Next.js))","Done","Medium","Mohamed Adda","queen",""
+"18","1000","Bug","Aligner le bas de la galerie avec la zone d’achat","QC-18 · Catalogue & produit
+Responsable : Mohamed Adda (Frontend espace client (Next.js))","In Progress","Low","Mohamed Adda","queen","en-revue"
+"19","1002","Story","Profil : design 60-30-10, cartes infos + bouton Modifier","QC-19 · Profil client
+Responsable : Mohamed Adda (Frontend espace client (Next.js))","Done","High","Mohamed Adda","queen",""
+"20","1002","Story","Profil : page Report avec confirmation Envoyer / Annuler","QC-20 · Profil client
+Responsable : Mohamed Adda (Frontend espace client (Next.js))","Done","Medium","Mohamed Adda","queen",""
+"21","1002","Bug","Mon favoris : cartes alignées","QC-21 · Profil client
+Responsable : Mohamed Adda (Frontend espace client (Next.js))","Done","Low","Mohamed Adda","queen",""
+"22","1001","Story","Panier : suggestions de la même sous-catégorie","QC-22 · Panier & commandes
+Responsable : Mohamed Adda (Frontend espace client (Next.js))","Done","Medium","Mohamed Adda","queen",""
+"23","1003","Story","Page Les Packs (6 par page) + fiche pack avec achat","QC-23 · Packs
+Responsable : Mohamed Adda (Frontend espace client (Next.js))","Done","High","Mohamed Adda","queen",""
+"24","1000","Task","Animations GSAP + défilement Lenis","QC-24 · Catalogue & produit
+Responsable : Mohamed Adda (Frontend espace client (Next.js))","Done","Low","Mohamed Adda","queen",""
+"25","1000","Task","Vérifier tout le site en version mobile","QC-25 · Catalogue & produit
+Responsable : Mohamed Adda (Frontend espace client (Next.js))","To Do","High","Mohamed Adda","queen",""
+"26","1000","Task","Lancer npm run build et corriger les erreurs","QC-26 · Catalogue & produit
+Responsable : Mohamed Adda (Frontend espace client (Next.js))","In Progress","High","Mohamed Adda","queen",""
+"27","1003","Story","Onglet Packs pour responsable produits et admin","QC-27 · Packs
+Responsable : Adam Oualdali (Espaces gestion & DevOps)","Done","High","Adam Oualdali","queen",""
+"28","1004","Bug","Champ quantité toujours visible dans la modification produit","QC-28 · Administration
+Responsable : Adam Oualdali (Espaces gestion & DevOps)","Done","Medium","Adam Oualdali","queen",""
+"29","1004","Story","Page admin Reports (lecture des réclamations)","QC-29 · Administration
+Responsable : Adam Oualdali (Espaces gestion & DevOps)","Done","Medium","Adam Oualdali","queen",""
+"30","1006","Story","Docker : MariaDB + Laravel + Next.js (docker-compose)","QC-30 · DevOps & supervision
+Responsable : Adam Oualdali (Espaces gestion & DevOps)","Done","High","Adam Oualdali","queen",""
+"31","1006","Story","Images publiées sur Docker Hub (adeex777/queen-*)","QC-31 · DevOps & supervision
+Responsable : Adam Oualdali (Espaces gestion & DevOps)","Done","Medium","Adam Oualdali","queen",""
+"32","1006","Story","Grafana : tableau de bord ventes (QUEEN DB)","QC-32 · DevOps & supervision
+Responsable : Adam Oualdali (Espaces gestion & DevOps)","Done","Medium","Adam Oualdali","queen",""
+"33","1006","Story","Grafana : performance serveur (Prometheus + cAdvisor)","QC-33 · DevOps & supervision
+Responsable : Adam Oualdali (Espaces gestion & DevOps)","Done","Medium","Adam Oualdali","queen",""
+"34","1006","Story","Jenkins : pipeline relié au dépôt, tests backend + frontend","QC-34 · DevOps & supervision
+Responsable : Adam Oualdali (Espaces gestion & DevOps)","Done","High","Adam Oualdali","queen",""
+"35","1006","Story","Jenkins : étape de déploiement après les tests","QC-35 · DevOps & supervision
+Responsable : Adam Oualdali (Espaces gestion & DevOps)","To Do","Medium","Adam Oualdali","queen",""
+"36","1005","Bug","Régénérer le token GitHub exposé et mettre à jour github-queen","QC-36 · Sécurité & données
+Responsable : Adam Oualdali (Espaces gestion & DevOps)","In Progress","High","Adam Oualdali","queen",""
+"37","1006","Story","Alertes Grafana : CPU / RAM trop hauts, rupture de stock","QC-37 · DevOps & supervision
+Responsable : Adam Oualdali (Espaces gestion & DevOps)","To Do","Low","Adam Oualdali","queen",""
+"38","1006","Task","Production : remplacer artisan serve par php-fpm + nginx","QC-38 · DevOps & supervision
+Responsable : Adam Oualdali (Espaces gestion & DevOps)","To Do","Medium","Adam Oualdali","queen",""
+"39","1006","Task","Committer les fichiers Docker Hub (compose, image db, entrypoint)","QC-39 · DevOps & supervision
+Responsable : Adam Oualdali (Espaces gestion & DevOps)","In Progress","Medium","Adam Oualdali","queen","en-revue"

@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QUEEN Cosmetics · Tableau</title>
+<style>
+  :root{--bg:#f9f3f2;--card:#fff;--ink:#1d1a1c;--muted:#6f6068;--line:#e9dddd;--accent:#735a65;--col:#f1e9e9}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  header{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:18px 24px;background:#fff;border-bottom:1px solid var(--line)}
+  header h1{margin:0;font:700 20px/1.2 Georgia,serif}
+  header h1 small{display:block;font:500 13px system-ui;color:var(--muted)}
+  .people{display:flex;gap:8px;flex-wrap:wrap}
+  .person{display:flex;align-items:center;gap:8px;padding:5px 12px 5px 5px;border:1px solid var(--line);border-radius:999px;background:#fff;cursor:pointer;font:inherit}
+  .person[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent);background:#f6eef0}
+  .av{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;color:#fff;font:700 11px system-ui;flex:none}
+  .tools{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap}
+  .tools input,.tools select,.tools button{height:34px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:#fff;font:inherit}
+  .tools button{cursor:pointer}
+  .summary{display:flex;gap:18px;flex-wrap:wrap;padding:14px 24px 0;color:var(--muted)}
+  .summary b{color:var(--ink)}
+  .bar{height:6px;width:220px;border-radius:9px;background:var(--line);overflow:hidden;align-self:center}
+  .bar i{display:block;height:100%;background:var(--accent)}
+  main{display:grid;grid-template-columns:repeat(4,minmax(240px,1fr));gap:14px;padding:16px 24px 32px;overflow-x:auto}
+  .col{background:var(--col);border-radius:10px;padding:10px;min-height:200px}
+  .col.over{outline:2px dashed var(--accent)}
+  .col h2{display:flex;justify-content:space-between;margin:2px 4px 10px;font:600 12px system-ui;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+  .list{display:grid;gap:8px}
+  .card{padding:10px 12px;background:var(--card);border:1px solid var(--line);border-radius:8px;box-shadow:0 1px 2px rgba(0,0,0,.04);cursor:grab}
+  .card:active{cursor:grabbing}
+  .card:focus-visible{outline:2px solid var(--accent)}
+  .card .t{margin:0 0 8px;font-weight:500}
+  .meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+  .key{font:600 11px ui-monospace,Consolas,monospace}
+  .epic{padding:1px 7px;border-radius:4px;background:#f3e9ec;color:var(--accent);font-size:11px;font-weight:600}
+  .type{font-size:11px;padding:1px 6px;border-radius:4px;background:#eef2f5}
+  .type.bug{background:#fde8e6;color:#b3261e}
+  .prio{margin-left:auto;font-size:11px}
+  .prio.haute{color:#b3261e;font-weight:700}
+  .card .av{width:22px;height:22px;font-size:10px}
+  .empty{padding:14px;text-align:center;color:var(--muted);font-size:12px}
+  dialog{border:0;border-radius:12px;padding:22px;width:min(440px,92vw);box-shadow:0 20px 60px rgba(0,0,0,.25)}
+  dialog h3{margin:0 0 12px;font:600 17px Georgia,serif}
+  dialog dl{display:grid;grid-template-columns:110px 1fr;gap:8px 12px;margin:0}
+  dialog dt{color:var(--muted)}
+  dialog dd{margin:0}
+  dialog select{padding:6px;border:1px solid var(--line);border-radius:6px;font:inherit}
+  dialog .close{margin-top:18px;height:36px;padding:0 18px;border:0;border-radius:8px;background:var(--accent);color:#fff;font:inherit;cursor:pointer}
+  @media (max-width:700px){header,main,.summary{padding-left:16px;padding-right:16px}.tools{margin-left:0}}
+</style>
+</head>
+<body>
+<header>
+  <h1>QUEEN Cosmetics <small>Tableau du projet · sprint en cours</small></h1>
+  <div class="people" id="people"></div>
+  <div class="tools">
+    <input id="q" type="search" placeholder="Rechercher un ticket" aria-label="Rechercher un ticket">
+    <select id="epic" aria-label="Filtrer par epic"><option value="">Tous les epics</option></select>
+    <button id="reset" type="button" title="Revenir aux statuts du fichier tickets.js">Réinitialiser</button>
+  </div>
+</header>
+<div class="summary" id="summary"></div>
+<main id="board"></main>
+
+<dialog id="detail" aria-labelledby="d-title">
+  <h3 id="d-title"></h3>
+  <dl id="d-body"></dl>
+  <button class="close" type="button" onclick="this.closest('dialog').close()">Fermer</button>
+</dialog>
+
+<script src="tickets.js"></script>
+<script>
+const COLS = [['todo', 'À faire'], ['doing', 'En cours'], ['review', 'En revue'], ['done', 'Terminé']];
+const KEY = 'queen-board-v1';
+const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
+const save = (s) => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch {} };
+let moved = load();   // statuts déplacés à la souris, gardés dans ce navigateur
+const filter = { who: '', q: '', epic: '' };
+const statusOf = (t) => moved[t.id] || t.statut;
+const initials = (n) => n.split(' ').map((w) => w[0]).join('');
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+const people = document.getElementById('people');
+for (const [code, p] of Object.entries(EQUIPE)) {
+  const b = document.createElement('button');
+  b.className = 'person'; b.type = 'button'; b.setAttribute('aria-pressed', 'false'); b.title = p.role;
+  b.innerHTML = `<span class="av" style="background:${p.couleur}">${initials(p.nom)}</span>${esc(p.nom)}`;
+  b.onclick = () => { filter.who = filter.who === code ? '' : code; render(); };
+  b.dataset.code = code;
+  people.append(b);
+}
+const epicSel = document.getElementById('epic');
+for (const [k, v] of Object.entries(EPICS)) epicSel.add(new Option(v, k));
+epicSel.onchange = () => { filter.epic = epicSel.value; render(); };
+document.getElementById('q').oninput = (e) => { filter.q = e.target.value.toLowerCase(); render(); };
+document.getElementById('reset').onclick = () => { moved = {}; save(moved); render(); };
+
+function visible(t) {
+  return (!filter.who || t.qui === filter.who) && (!filter.epic || t.epic === filter.epic)
+    && (!filter.q || `qc-${t.id} ${t.titre}`.toLowerCase().includes(filter.q));
+}
+
+function render() {
+  people.querySelectorAll('.person').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.code === filter.who)));
+  const shown = TICKETS.filter(visible);
+  const done = shown.filter((t) => statusOf(t) === 'done').length;
+  const pct = shown.length ? Math.round((done / shown.length) * 100) : 0;
+  const per = Object.entries(EQUIPE).map(([c, p]) => {
+    const mine = TICKETS.filter((t) => t.qui === c);
+    return `<span>${esc(p.nom)} : <b>${mine.filter((t) => statusOf(t) === 'done').length}/${mine.length}</b></span>`;
+  }).join('');
+  document.getElementById('summary').innerHTML =
+    `<span><b>${shown.length}</b> tickets</span><span>Terminés : <b>${pct}%</b></span><span class="bar"><i style="width:${pct}%"></i></span>${per}`;
+
+  const board = document.getElementById('board');
+  board.innerHTML = '';
+  for (const [st, label] of COLS) {
+    const items = shown.filter((t) => statusOf(t) === st);
+    const col = document.createElement('section');
+    col.className = 'col'; col.dataset.st = st;
+    col.innerHTML = `<h2><span>${label}</span><span>${items.length}</span></h2><div class="list"></div>`;
+    const list = col.querySelector('.list');
+    if (!items.length) list.innerHTML = '<div class="empty">Aucun ticket</div>';
+    for (const t of items) list.append(card(t));
+    col.ondragover = (e) => { e.preventDefault(); col.classList.add('over'); };
+    col.ondragleave = () => col.classList.remove('over');
+    col.ondrop = (e) => { e.preventDefault(); col.classList.remove('over'); move(+e.dataTransfer.getData('text/plain'), st); };
+    board.append(col);
+  }
+}
+
+function card(t) {
+  const p = EQUIPE[t.qui];
+  const el = document.createElement('article');
+  el.className = 'card'; el.draggable = true; el.tabIndex = 0;
+  el.innerHTML = `<p class="t">${esc(t.titre)}</p>
+    <div class="meta"><span class="key">QC-${t.id}</span><span class="epic">${esc(EPICS[t.epic])}</span>
+    <span class="type ${t.type === 'bug' ? 'bug' : ''}">${esc(t.type)}</span>
+    <span class="prio ${t.priorite}">${esc(t.priorite)}</span>
+    <span class="av" style="background:${p.couleur}" title="${esc(p.nom)}">${initials(p.nom)}</span></div>`;
+  el.ondragstart = (e) => e.dataTransfer.setData('text/plain', t.id);
+  el.onclick = () => open(t);
+  el.onkeydown = (e) => { if (e.key === 'Enter') open(t); };
+  return el;
+}
+
+function move(id, st) {
+  const t = TICKETS.find((x) => x.id === id);
+  if (!t) return;
+  if (st === t.statut) delete moved[id]; else moved[id] = st;
+  save(moved); render();
+}
+
+function open(t) {
+  const p = EQUIPE[t.qui];
+  document.getElementById('d-title').textContent = `QC-${t.id} · ${t.titre}`;
+  const opts = COLS.map(([v, l]) => `<option value="${v}" ${statusOf(t) === v ? 'selected' : ''}>${l}</option>`).join('');
+  document.getElementById('d-body').innerHTML = `
+    <dt>Assigné à</dt><dd>${esc(p.nom)}<br><small style="color:var(--muted)">${esc(p.role)}</small></dd>
+    <dt>Epic</dt><dd>${esc(EPICS[t.epic])}</dd>
+    <dt>Type</dt><dd>${esc(t.type)}</dd>
+    <dt>Priorité</dt><dd>${esc(t.priorite)}</dd>
+    <dt><label for="d-st">Statut</label></dt><dd><select id="d-st">${opts}</select></dd>`;
+  document.getElementById('d-st').onchange = (e) => move(t.id, e.target.value);
+  document.getElementById('detail').showModal();
+}
+
+render();
+</script>
+</body>
+</html>

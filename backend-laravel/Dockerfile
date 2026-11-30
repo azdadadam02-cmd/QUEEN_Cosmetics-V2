@@ -13,5 +13,8 @@ RUN composer dump-autoload --optimize --no-dev && php artisan package:discover
 
 # shortcut: serveur PHP intégré (4 workers), suffisant en local ; passer à php-fpm + nginx pour la production
 ENV PHP_CLI_SERVER_WORKERS=4
+COPY docker-entrypoint.sh /usr/local/bin/queen-start
+# Fins de ligne Windows retirées : sinon « sh » refuse le script
+RUN tr -d '\015' < /usr/local/bin/queen-start > /tmp/s && mv /tmp/s /usr/local/bin/queen-start && chmod +x /usr/local/bin/queen-start
 EXPOSE 8000
-CMD ["php", "artisan", "serve", "--host=0.0.0.0", "--port=8000"]
+CMD ["queen-start"]

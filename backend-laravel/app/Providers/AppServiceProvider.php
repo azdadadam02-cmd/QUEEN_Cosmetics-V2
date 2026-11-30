@@ -6,6 +6,7 @@ use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -18,6 +19,9 @@ class AppServiceProvider extends ServiceProvider
     {
         // Les Resources renvoient directement l'objet / le tableau (sans clé « data »)
         JsonResource::withoutWrapping();
+
+        // Les URL d'images suivent APP_URL et non l'hôte appelant : sous Docker, le serveur Next appelle « backend:8000 », inconnu du navigateur
+        URL::forceRootUrl(config('app.url'));
 
         RateLimiter::for('api', fn (Request $r) => Limit::perMinute(120)->by($r->user()?->id ?: $r->ip()));
 

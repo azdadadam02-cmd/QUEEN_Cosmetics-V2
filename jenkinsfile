@@ -1,0 +1,31 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('1. Git Clone') {
+            steps {
+                
+                git branch: 'main', url: 'https://github.com/azdadadam02-cmd/QUEEN_Cosmetics-V2.git'
+            }
+        }
+        stage('2. Build & Install') {
+            steps {
+                // Matalan ila kan projet Node/Next.js ola PHP
+                bat 'npm install' 
+                // bat 'composer install' (ila kan Laravel)
+            }
+        }
+        stage('3. Test') {
+            steps {
+                echo 'Testing application...'
+                // bat 'npm test'
+            }
+        }
+        stage('4. Deploy') {
+            steps {
+                echo 'Deploying to server...'
+                // Hna kat-dir l-commandes dyal déploiement
+            }
+        }
+    }
+}

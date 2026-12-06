@@ -4,6 +4,7 @@
 # Premier démarrage : ~2 min (le site se construit). Comptes de test : admin@queen.ma, produits@queen.ma,
 # commandes@queen.ma, client@queen.ma, avec le mot de passe SEED_PASSWORD ci-dessous (à changer).
 # Port 3000 déjà pris ? FRONT_PORT=3001 docker compose -f docker-compose.hub.yml up -d
+# Jenkins (CD) déploie avec TAG=latest, API_PORT=8100, FRONT_PORT=3100 pour ne pas gêner la stack de dev.
 services:
   db:
     image: adeex777/queen-db:1.0
@@ -22,13 +23,13 @@ services:
       retries: 30
 
   backend:
-    image: adeex777/queen-backend:1.0
+    image: adeex777/queen-backend:${TAG:-1.0}
     restart: unless-stopped
     environment:
       APP_NAME: QUEEN Cosmetics
       APP_ENV: production
       APP_DEBUG: "false"
-      APP_URL: http://localhost:8000
+      APP_URL: http://localhost:${API_PORT:-8000}
       APP_TIMEZONE: Africa/Casablanca
       APP_LOCALE: fr
       FRONTEND_URL: http://localhost:${FRONT_PORT:-3000}
@@ -49,7 +50,7 @@ services:
       - images:/var/www/public/images
       - storage:/var/www/storage/app
     ports:
-      - "8000:8000"
+      - "${API_PORT:-8000}:8000"
     depends_on:
       db:
         condition: service_healthy
@@ -60,10 +61,10 @@ services:
       retries: 40
 
   frontend:
-    image: adeex777/queen-frontend:1.0
+    image: adeex777/queen-frontend:${TAG:-1.0}
     restart: unless-stopped
     environment:
-      NEXT_PUBLIC_API_URL: http://localhost:8000
+      NEXT_PUBLIC_API_URL: http://localhost:${API_PORT:-8000}
       API_INTERNAL_URL: http://backend:8000
     ports:
       - "${FRONT_PORT:-3000}:3000"

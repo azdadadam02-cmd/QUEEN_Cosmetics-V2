@@ -59,8 +59,9 @@ pipeline {
             steps {
                 // Le service Jenkins ne voit pas les plugins (compose, buildx) de Docker Desktop : on les déclare
                 powershell 'New-Item -ItemType Directory -Force $env:DOCKER_CONFIG | Out-Null; @{ cliPluginsExtraDirs = @("$env:DOCKER_BIN\\cli-plugins") } | ConvertTo-Json | Set-Content -Encoding ascii "$env:DOCKER_CONFIG\\config.json"'
-                bat 'docker build -t adeex777/queen-backend:%TAG% -t adeex777/queen-backend:build-%BUILD_NUMBER% backend-laravel'
-                bat 'docker build -t adeex777/queen-frontend:%TAG% -t adeex777/queen-frontend:build-%BUILD_NUMBER% frontend-nextjs'
+                // Réseau lent : Docker Hub répond parfois en retard, on réessaie avant d'échouer
+                retry(3) { bat 'docker build -t adeex777/queen-backend:%TAG% -t adeex777/queen-backend:build-%BUILD_NUMBER% backend-laravel' }
+                retry(3) { bat 'docker build -t adeex777/queen-frontend:%TAG% -t adeex777/queen-frontend:build-%BUILD_NUMBER% frontend-nextjs' }
             }
         }
         stage('CD : déploiement') {
